@@ -5,7 +5,9 @@ Add your intro section here
 # Packages Required
 
 Add your required package info/code here.
-
+```
+library(tidyverse)
+```
 # Data Preparation
 
 Add info/code related to data preparation. This would be the steps you performed to clean your data, maybe creating new variables, and putting it into a convenient, tidy form for data analysis in the next step.
