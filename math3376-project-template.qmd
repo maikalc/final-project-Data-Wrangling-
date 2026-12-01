@@ -7,6 +7,8 @@ Add your intro section here
 Add your required package info/code here.
 ```
 library(tidyverse)
+library(ggplot2)
+library(dplyr)
 ```
 # Data Preparation
 
