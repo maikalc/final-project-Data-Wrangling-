@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Exploring the Relationship Between Internet Usage and Education</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="internet_education_final_revisions_files/libs/clipboard/clipboard.min.js"></script>
+<script src="internet_education_final_revisions_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="internet_education_final_revisions_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="internet_education_final_revisions_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="internet_education_final_revisions_files/libs/quarto-html/popper.min.js"></script>
+<script src="internet_education_final_revisions_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="internet_education_final_revisions_files/libs/quarto-html/anchor.min.js"></script>
+<link href="internet_education_final_revisions_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="internet_education_final_revisions_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="internet_education_final_revisions_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="internet_education_final_revisions_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="internet_education_final_revisions_files/libs/bootstrap/bootstrap-6a8e6d95bfcd174082ff54166b04dcf7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="internet_education_final_revisions_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="internet_education_final_revisions_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="internet_education_final_revisions_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="internet_education_final_revisions_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="internet_education_final_revisions_files/libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="internet_education_final_revisions_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="internet_education_final_revisions_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="internet_education_final_revisions_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="internet_education_final_revisions_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Exploring the Relationship Between Internet Usage and Education</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Group members: Brooke Higgins, Maika Pham</p>
+<p>MATH 3376 | Fall 2026</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>In a world of rapid technological advancement, the internet has become an integral part of daily life. While the internet is often viewed as a platform for entertainment and social interaction, it is also a vast hub for knowledge and learning.</p>
+<p>Is internet use associated with education levels across countries? We explore this question using country-level internet usage and education index data drawn from Gapminder, comparing countries in 2015 and examining changes in the association from 1990 through 2017. This is a descriptive analysis: a relationship between the measures does not show that internet access caused changes in education.</p>
+</section>
+<section id="packages-required" class="level2">
+<h2 class="anchored" data-anchor-id="packages-required">Packages Required</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.4     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'plotly'
+
+The following object is masked from 'package:ggplot2':
+
+    last_plot
+
+The following object is masked from 'package:stats':
+
+    filter
+
+The following object is masked from 'package:graphics':
+
+    layout</code></pre>
+</div>
+</div>
+<p>The packages used for this project are <code>tidyverse</code>, <code>sf</code>, and <code>plotly</code>. The <code>tidyverse</code> package is a collection of R packages for data handling and visualization. The specific packages we utilize in this project are <code>ggplot2</code>, <code>dplyr</code>, and <code>tidyr</code>. The <code>sf</code> package is used for handling spatial data, which was vital for the mapping and geographic analysis in this project. The <code>plotly</code> package is responsible for creating interactive plots and visualizations.</p>
+</section>
+<section id="data-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-preparation">Data Preparation</h2>
+<section id="source" class="level3">
+<h3 class="anchored" data-anchor-id="source">Source</h3>
+<p>Our group found the data we decided to analyze on <a href="https://www.gapminder.org/data/">Gapminder</a>. From this site, we downloaded the CSV’s entitled:</p>
+<ol type="1">
+<li>“Individuals using the Internet (% of population)”
+<ul>
+<li>Each row of the data represents a country, and the columns represent the years from 1990 to 2025 and their correlating proportion of internet users.</li>
+</ul></li>
+<li>“OWID Education Index”
+<ul>
+<li>Each row in this data represents a country and the columns represent Education Index for the country for the years 1870 to 2017.</li>
+</ul></li>
+</ol>
+<p>For world mapping, we also used a GeoJSON file from <a href="https://datahub.io/core/geo-countries">DataHub</a> entitled:</p>
+<ul>
+<li>“Country Polygons as GeoJSON”
+<ul>
+<li>This data is a GeoJSON file that contains the geographic boundaries of countries around the world. It is used for mapping and spatial analysis.</li>
+</ul></li>
+</ul>
+</section>
+<section id="importing-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="importing-the-data">Importing the Data</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>internet <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'https://raw.githubusercontent.com/brookehiggins/project/main/internet_users.csv'</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>edu_index <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'https://raw.githubusercontent.com/brookehiggins/project/main/owid_education_idx.csv'</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>world_map <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"https://r2.datahub.io/clvyjaryy0000la0cxieg4o8o/main/raw/data/countries.geojson"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>To import the data, we used base R’s <code>read.csv()</code> for the country-level CSV files and <code>sf::st_read()</code> for the GeoJSON file. We retained the original year column names by setting <code>check.names = FALSE</code>. The source tables are wide: each row represents a country and year-specific values are stored in separate columns.</p>
+<p>The following table documents the dimensions and missing-value counts of the two source datasets before cleaning. The missing-value count covers the years used in our analysis (1990–2017), not every year in the source.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>year_columns <span class="ot">&lt;-</span> <span class="fu">as.character</span>(<span class="dv">1990</span><span class="sc">:</span><span class="dv">2017</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>source_summary <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataset =</span> <span class="fu">c</span>(<span class="st">"Internet usage"</span>, <span class="st">"Education index"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">rows =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(internet), <span class="fu">nrow</span>(edu_index)),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">columns =</span> <span class="fu">c</span>(<span class="fu">ncol</span>(internet), <span class="fu">ncol</span>(edu_index)),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">missing_values_1990_2017 =</span> <span class="fu">c</span>(</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">is.na</span>(internet[, year_columns])),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="fu">is.na</span>(edu_index[, year_columns]))</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>source_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  dataset          rows columns missing_values_1990_2017
+  &lt;chr&gt;           &lt;int&gt;   &lt;int&gt;                    &lt;int&gt;
+1 Internet usage    194      38                     1046
+2 Education index   187     150                      511</code></pre>
+</div>
+</div>
+</section>
+<section id="restructuring-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="restructuring-the-data">Restructuring the Data</h3>
+<p>The source datasets cover different time spans: education index starts in 1870, whereas internet usage starts in 1990. We restrict the analysis to their common period, 1990–2017. Some early education-year columns may be entirely missing and imported as logical rather than numeric; those years are outside the selected analysis period.</p>
+<p>To analyze the data effectively, we need to reshape it from a wide format to a long format. This was done by using the <code>pivot_longer()</code> function from the <code>tidyr</code> package on both datasets. This transformation allows us to have a single column for years and another for the corresponding values of internet usage and education index after joining the two datasets. We remove observations with missing values in each measure because country-year comparisons require both values. We then use <code>inner_join()</code> with explicit country and year keys, retaining only country-year combinations found in both datasets. This limits our conclusions to the countries and years with complete paired observations.</p>
+<p>The final dataset contains <strong>four columns</strong>: country name (<code>name</code>), year (<code>years</code>), internet usage (<code>internet_users</code>), and education index (<code>education_index</code>). Here is a six-row preview:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>edu_long <span class="ot">&lt;-</span> edu_index <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, <span class="fu">all_of</span>(year_columns)) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">all_of</span>(year_columns),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"years"</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"education_index"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(education_index))</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>internet_long <span class="ot">&lt;-</span> internet <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, <span class="fu">all_of</span>(year_columns)) <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">all_of</span>(year_columns),</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"years"</span>,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"internet_users"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(internet_users))</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>joined <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(edu_long, internet_long, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"name"</span>, <span class="st">"years"</span>))</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(joined)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 4
+  name        years education_index internet_users
+  &lt;chr&gt;       &lt;chr&gt;           &lt;dbl&gt;          &lt;dbl&gt;
+1 Afghanistan 2001             14.7        0.00472
+2 Afghanistan 2002             15.3        0.00456
+3 Afghanistan 2003             16          0.0879 
+4 Afghanistan 2004             16.7        0.106  
+5 Afghanistan 2005             17.3        1.22   
+6 Afghanistan 2006             18          2.11   </code></pre>
+</div>
+</div>
+</section>
+<section id="checking-retained-country-year-observations" class="level3">
+<h3 class="anchored" data-anchor-id="checking-retained-country-year-observations">Checking retained country-year observations</h3>
+<p>The table below reports the number of nonmissing country-year records in each reshaped dataset and the number retained after joining. Because each source is filtered before the join, differences in counts reflect unmatched country-year combinations as well as differences in coverage; the earlier source summary separately shows missing values in the original wide tables.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>coverage_summary <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dataset =</span> <span class="fu">c</span>(<span class="st">"Education (nonmissing)"</span>, <span class="st">"Internet (nonmissing)"</span>, <span class="st">"Joined (both measures)"</span>),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">observations =</span> <span class="fu">c</span>(<span class="fu">nrow</span>(edu_long), <span class="fu">nrow</span>(internet_long), <span class="fu">nrow</span>(joined)),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">countries =</span> <span class="fu">c</span>(<span class="fu">n_distinct</span>(edu_long<span class="sc">$</span>name), <span class="fu">n_distinct</span>(internet_long<span class="sc">$</span>name), <span class="fu">n_distinct</span>(joined<span class="sc">$</span>name))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>coverage_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 3
+  dataset                observations countries
+  &lt;chr&gt;                         &lt;int&gt;     &lt;int&gt;
+1 Education (nonmissing)         4725       187
+2 Internet (nonmissing)          4386       193
+3 Joined (both measures)         4058       187</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify that each country-year combination appears at most once.</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>joined <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(name, years) <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 3
+# ℹ 3 variables: name &lt;chr&gt;, years &lt;chr&gt;, n &lt;int&gt;</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>variable_summary <span class="ot">&lt;-</span> joined <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(internet_users, education_index) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">everything</span>(),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"variable"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"value"</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(variable) <span class="sc">|&gt;</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(value),</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(value),</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(value),</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">min =</span> <span class="fu">min</span>(value),</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">max =</span> <span class="fu">max</span>(value),</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>variable_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 6
+  variable         mean    sd median     min   max
+  &lt;chr&gt;           &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;
+1 education_index  51.5  20.6   53.3 5.33     94  
+2 internet_users   23.7  27.5   10.1 0.00005  99.5</code></pre>
+</div>
+</div>
+<p>The following counts summarize the number of country-year observations, distinct countries, and years represented in the final dataset:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>joined <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">observations =</span> <span class="fu">n</span>(),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">countries =</span> <span class="fu">n_distinct</span>(name),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">years_observed =</span> <span class="fu">n_distinct</span>(years)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  observations countries years_observed
+         &lt;int&gt;     &lt;int&gt;          &lt;int&gt;
+1         4058       187             28</code></pre>
+</div>
+</div>
+</section>
+<section id="joining-world-map-data" class="level3">
+<h3 class="anchored" data-anchor-id="joining-world-map-data">Joining World Map Data</h3>
+<p>To join the data with world boundaries, we standardize selected country names in <code>world_map</code> so that they match the names used in the statistical data. Name matching is not perfect, so we also check which countries remain unmatched. Countries without matching boundaries cannot appear on the mapped results.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>world_map <span class="ot">&lt;-</span> world_map <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">name =</span> <span class="fu">recode</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    name,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"United States of America"</span> <span class="ot">=</span> <span class="st">"USA"</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"United Arab Emirates"</span> <span class="ot">=</span> <span class="st">"UAE"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"The Bahamas"</span> <span class="ot">=</span> <span class="st">"Bahamas"</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ivory Coast"</span> <span class="ot">=</span> <span class="st">"Cote d'Ivoire"</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Democratic Republic of the Congo"</span> <span class="ot">=</span> <span class="st">"Congo, Dem. Rep."</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Republic of the Congo"</span> <span class="ot">=</span> <span class="st">"Congo, Rep."</span>,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Cabo Verde"</span> <span class="ot">=</span> <span class="st">"Cape Verde"</span>,</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Czechia"</span> <span class="ot">=</span> <span class="st">"Czech Republic"</span>,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"United Kingdom"</span> <span class="ot">=</span> <span class="st">"UK"</span>,</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Kyrgyzstan"</span> <span class="ot">=</span> <span class="st">"Kyrgyz Republic"</span>,</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Saint Kitts and Nevis"</span> <span class="ot">=</span> <span class="st">"St. Kitts and Nevis"</span>,</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Laos"</span> <span class="ot">=</span> <span class="st">"Lao"</span>,</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Saint Lucia"</span> <span class="ot">=</span> <span class="st">"St. Lucia"</span>,</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Republic of Serbia"</span> <span class="ot">=</span> <span class="st">"Serbia"</span>,</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"São Tomé and Principe"</span> <span class="ot">=</span> <span class="st">"Sao Tome and Principe"</span>,</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Slovakia"</span> <span class="ot">=</span> <span class="st">"Slovak Republic"</span>,</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"eSwatini"</span> <span class="ot">=</span> <span class="st">"Eswatini"</span>,</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"United Republic of Tanzania"</span> <span class="ot">=</span> <span class="st">"Tanzania"</span>,</span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Saint Vincent and the Grenadines"</span> <span class="ot">=</span> <span class="st">"St. Vincent and the Grenadines"</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>joined_map <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(world_map, joined, <span class="at">by =</span> <span class="st">"name"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="exploratory-data-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory Data Analysis</h2>
+<p>We begin with 2015, a year within the overlapping data period that we use for cross-country comparisons. We filtered the <code>joined</code> dataset for the year 2015 and created a scatter plot to visualize the relationship between internet usage and education index.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>c_2015 <span class="ot">&lt;-</span> joined <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(years <span class="sc">==</span> <span class="st">"2015"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(internet_users)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>internet_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(c_2015, <span class="fu">aes</span>(<span class="at">x =</span> internet_users, <span class="at">y =</span> education_index, <span class="at">text =</span> name)) <span class="sc">+</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"blue"</span>) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Internet Users vs Education Index in 2015"</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Internet Users (% of population)"</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Education Index"</span>) <span class="sc">+</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>internet_plotly <span class="ot">&lt;-</span> <span class="fu">ggplotly</span>(internet_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>internet_plotly</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-3ecfb9634aeb4faa80df" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3ecfb9634aeb4faa80df">{"x":{"data":[{"x":[1.0837000000000001,2,2.4762,2.8999999999999999,3,3.5,3.7999999999999998,4.1740000000000004,5.7000000000000002,6,6.0999999999999996,6.3444000000000003,6.4331899999999997,6.5,6.5457000000000001,7.1200000000000001,7.4592000000000001,7.6159999999999997,7.9000000000000004,8.2599999999999998,8.8000000000000007,9.1999999999999993,10,10,10.000500000000001,10.33,10.9,11,11.255000000000001,12,12.3688,12.456,13.855180000000001,14.199999999999999,14.9,14.9,14.9968,15.214399999999999,15.262499999999999,16.58785,17.581600000000002,17.599499999999999,17.600000000000001,18.199999999999999,18.300000000000001,18.98,19.282399999999999,19.7043,21.32,21.699999999999999,22,22.062740000000002,22.351400000000002,22.5,22.514199999999999,22.742799999999999,22.899999999999999,23,24.0854,25,25,25.643000000000001,25.687899999999999,25.82,26.802600000000002,27.13955,28.805900000000001,29.979800000000001,30.247,34,36.899999999999999,37.305100000000003,37.486820000000002,37.819380000000002,38.200000000000003,38.439999999999998,38.651299999999999,38.893799999999999,39.316130000000001,39.799999999999997,40.852600000000002,41.590000000000003,42.221220000000002,42.5,42.683010000000003,42.763800000000003,42.799999999999997,45,45.334980000000002,45.784500000000001,46.499989999999997,47.569760000000002,48.884639999999997,48.940429999999999,49.399999999999999,49.716299999999997,50.139319999999998,50.299999999999997,51.205419999999997,51.9191,52.5,52.600000000000001,53.744979999999998,54.215769999999999,54.219999999999999,54.259599999999999,54.462000000000003,55.763159999999999,55.904969999999999,56.65625,56.700000000000003,56.899999999999999,57.079999999999998,57.263300000000001,57.431040000000003,58,58.141730000000003,58.327950000000001,59.100830000000002,59.762949999999996,62.230359999999997,64.570790000000002,65,65.099999999999994,65.317030000000003,66.173100000000005,66.834959999999995,67.996989999999997,68.043059999999997,68.119789999999995,68.632859999999994,69,69.616240000000005,69.845039999999997,70,70.099239999999995,70.380200000000002,70.829930000000004,71.064070000000001,71.200000000000003,71.378060000000005,71.715739999999997,72.049400000000006,72.834739999999996,73.098659999999995,73.530000000000001,74,74.554199999999994,75.668840000000003,75.96002,76.629589999999993,77,77.352090000000004,77.634680000000003,78,78.006039999999999,78.689629999999994,79.012960000000007,79.200580000000002,82,83.494789999999995,83.94014,84.560509999999994,85.052940000000007,85.200000000000003,86.422129999999996,87.479060000000004,87.589799999999997,87.900000000000006,88.409700000000001,90,90.5,90.610200000000006,91.058030000000002,91.724140000000006,92.000299999999996,92.884829999999994,93.478300000000004,96.330500000000001,96.376710000000003,96.641199999999998,96.810329999999993,98.200000000000003],"y":[26,19.33333,12,28,32,15.33333,42.666670000000003,40.666670000000003,38,29.33333,19.33333,22.66667,31.33333,23.33333,9.3333300000000001,31.33333,32,42,28.66667,24,46,17.33333,29.33333,38.666670000000003,36,15.33333,32.666670000000003,34,23.33333,24,34.666670000000003,26.66667,17.33333,34.666670000000003,42,52.666670000000003,65.333330000000004,44,72.666669999999996,42,31.33333,22.66667,28.66667,34,40.666670000000003,70,72,43.333329999999997,36.666670000000003,19.33333,33.333329999999997,52.666670000000003,45.333329999999997,67.333330000000004,40,54.666670000000003,27.33333,46,20,48.666670000000003,40.666670000000003,43.333329999999997,44.666670000000003,37.333329999999997,44,42,42,34,72,56,62,76,58,47.333329999999997,52.666670000000003,33.333329999999997,74.666669999999996,61.333329999999997,50.666670000000003,20.66667,60.666670000000003,70,64,72,39.333329999999997,56,76,53.333329999999997,65.333330000000004,54,46.666670000000003,84.666669999999996,75.333330000000004,56,57.333329999999997,56.666670000000003,60.666670000000003,51.333329999999997,66,67.333330000000004,58,60,52,52,68.666669999999996,63.333329999999997,42,72.666669999999996,54,78.666669999999996,60,64.666669999999996,33.333329999999997,59.333329999999997,57.333329999999997,67.333330000000004,68,50.666670000000003,77.333330000000004,58.666670000000003,81.333330000000004,58,52.666670000000003,72,73.333330000000004,56,70.666669999999996,80.666669999999996,65.333330000000004,75.333330000000004,60.666670000000003,77.333330000000004,63.333329999999997,74.666669999999996,61.333329999999997,80,64,78,68,60,86.666669999999996,79.333330000000004,70,78.666669999999996,80,63.333329999999997,56.666670000000003,88.666669999999996,84.666669999999996,74.666669999999996,68.666669999999996,71.333330000000004,86.666669999999996,83.333330000000004,74,76.666669999999996,64.666669999999996,76.666669999999996,85.333330000000004,47.333329999999997,82,80.666669999999996,85.333330000000004,78,82.666669999999996,82.666669999999996,89.333330000000004,94,68,84.666669999999996,87.333330000000004,70.666669999999996,82.666669999999996,83.333330000000004,80.666669999999996,85.333330000000004,65.333330000000004,62,83.333330000000004,80,82.666669999999996,83.333330000000004,81.333330000000004],"text":["internet_users:  1.08370<br />education_index: 26.00000<br />Eritrea","internet_users:  2.00000<br />education_index: 19.33333<br />Burundi","internet_users:  2.47620<br />education_index: 12.00000<br />Niger","internet_users:  2.90000<br />education_index: 28.00000<br />Central African Republic","internet_users:  3.00000<br />education_index: 32.00000<br />South Sudan","internet_users:  3.50000<br />education_index: 15.33333<br />Chad","internet_users:  3.80000<br />education_index: 42.66667<br />Congo, Dem. Rep.","internet_users:  4.17400<br />education_index: 40.66667<br />Madagascar","internet_users:  5.70000<br />education_index: 38.00000<br />Uganda","internet_users:  6.00000<br />education_index: 29.33333<br />Malawi","internet_users:  6.10000<br />education_index: 19.33333<br />Guinea-Bissau","internet_users:  6.34440<br />education_index: 22.66667<br />Sierra Leone","internet_users:  6.43319<br />education_index: 31.33333<br />Cambodia","internet_users:  6.50000<br />education_index: 23.33333<br />Mozambique","internet_users:  6.54570<br />education_index:  9.33333<br />Burkina Faso","internet_users:  7.12000<br />education_index: 31.33333<br />Togo","internet_users:  7.45920<br />education_index: 32.00000<br />Comoros","internet_users:  7.61600<br />education_index: 42.00000<br />Congo, Rep.","internet_users:  7.90000<br />education_index: 28.66667<br />Papua New Guinea","internet_users:  8.26000<br />education_index: 24.00000<br />Afghanistan","internet_users:  8.80000<br />education_index: 46.00000<br />Zambia","internet_users:  9.20000<br />education_index: 17.33333<br />Guinea","internet_users: 10.00000<br />education_index: 29.33333<br />Liberia","internet_users: 10.00000<br />education_index: 38.66667<br />Tanzania","internet_users: 10.00050<br />education_index: 36.00000<br />Solomon Islands","internet_users: 10.33000<br />education_index: 15.33333<br />Mali","internet_users: 10.90000<br />education_index: 32.66667<br />Myanmar","internet_users: 11.00000<br />education_index: 34.00000<br />Pakistan","internet_users: 11.25500<br />education_index: 23.33333<br />Benin","internet_users: 12.00000<br />education_index: 24.00000<br />Sudan","internet_users: 12.36880<br />education_index: 34.66667<br />Bangladesh","internet_users: 12.45600<br />education_index: 26.66667<br />Rwanda","internet_users: 13.85518<br />education_index: 17.33333<br />Ethiopia","internet_users: 14.20000<br />education_index: 34.66667<br />Haiti","internet_users: 14.90000<br />education_index: 42.00000<br />India","internet_users: 14.90000<br />education_index: 52.66667<br />Kiribati","internet_users: 14.99680<br />education_index: 65.33333<br />Turkmenistan","internet_users: 15.21440<br />education_index: 44.00000<br />Iraq","internet_users: 15.26250<br />education_index: 72.66667<br />Sri Lanka","internet_users: 16.58785<br />education_index: 42.00000<br />Kenya","internet_users: 17.58160<br />education_index: 31.33333<br />Nepal","internet_users: 17.59950<br />education_index: 22.66667<br />Gambia","internet_users: 17.60000<br />education_index: 28.66667<br />Mauritania","internet_users: 18.20000<br />education_index: 34.00000<br />Lao","internet_users: 18.30000<br />education_index: 40.66667<br />Cameroon","internet_users: 18.98000<br />education_index: 70.00000<br />Tajikistan","internet_users: 19.28240<br />education_index: 72.00000<br />Marshall Islands","internet_users: 19.70430<br />education_index: 43.33333<br />Nicaragua","internet_users: 21.32000<br />education_index: 36.66667<br />Equatorial Guinea","internet_users: 21.70000<br />education_index: 19.33333<br />Senegal","internet_users: 22.00000<br />education_index: 33.33333<br />Angola","internet_users: 22.06274<br />education_index: 52.66667<br />Indonesia","internet_users: 22.35140<br />education_index: 45.33333<br />Vanuatu","internet_users: 22.50000<br />education_index: 67.33333<br />Mongolia","internet_users: 22.51420<br />education_index: 40.00000<br />Nigeria","internet_users: 22.74280<br />education_index: 54.66667<br />Zimbabwe","internet_users: 22.90000<br />education_index: 27.33333<br />Djibouti","internet_users: 23.00000<br />education_index: 46.00000<br />Ghana","internet_users: 24.08540<br />education_index: 20.00000<br />Yemen","internet_users: 25.00000<br />education_index: 48.66667<br />Libya","internet_users: 25.00000<br />education_index: 40.66667<br />Lesotho","internet_users: 25.64300<br />education_index: 43.33333<br />Eswatini","internet_users: 25.68790<br />education_index: 44.66667<br />Namibia","internet_users: 25.82000<br />education_index: 37.33333<br />Sao Tome and Principe","internet_users: 26.80260<br />education_index: 44.00000<br />El Salvador","internet_users: 27.13955<br />education_index: 42.00000<br />Honduras","internet_users: 28.80590<br />education_index: 42.00000<br />Guatemala","internet_users: 29.97980<br />education_index: 34.00000<br />Syria","internet_users: 30.24700<br />education_index: 72.00000<br />Kyrgyz Republic","internet_users: 34.00000<br />education_index: 56.00000<br />Guyana","internet_users: 36.90000<br />education_index: 62.00000<br />Philippines","internet_users: 37.30510<br />education_index: 76.00000<br />Cuba","internet_users: 37.48682<br />education_index: 58.00000<br />Bolivia","internet_users: 37.81938<br />education_index: 47.33333<br />Egypt","internet_users: 38.20000<br />education_index: 52.66667<br />Algeria","internet_users: 38.44000<br />education_index: 33.33333<br />Cote d'Ivoire","internet_users: 38.65130<br />education_index: 74.66667<br />Tonga","internet_users: 38.89380<br />education_index: 61.33333<br />Botswana","internet_users: 39.31613<br />education_index: 50.66667<br />Thailand","internet_users: 39.80000<br />education_index: 20.66667<br />Bhutan","internet_users: 40.85260<br />education_index: 60.66667<br />Peru","internet_users: 41.59000<br />education_index: 70.00000<br />Belize","internet_users: 42.22122<br />education_index: 64.00000<br />Jamaica","internet_users: 42.50000<br />education_index: 72.00000<br />Fiji","internet_users: 42.68301<br />education_index: 39.33333<br />Cape Verde","internet_users: 42.76380<br />education_index: 56.00000<br />Suriname","internet_users: 42.80000<br />education_index: 76.00000<br />Uzbekistan","internet_users: 45.00000<br />education_index: 53.33333<br />Vietnam","internet_users: 45.33498<br />education_index: 65.33333<br />Iran","internet_users: 45.78450<br />education_index: 54.00000<br />Gabon","internet_users: 46.49999<br />education_index: 46.66667<br />Tunisia","internet_users: 47.56976<br />education_index: 84.66667<br />Georgia","internet_users: 48.88464<br />education_index: 75.33333<br />Ukraine","internet_users: 48.94043<br />education_index: 56.00000<br />Ecuador","internet_users: 49.40000<br />education_index: 57.33333<br />St. Vincent and the Grenadines","internet_users: 49.71630<br />education_index: 56.66667<br />Paraguay","internet_users: 50.13932<br />education_index: 60.66667<br />Mauritius","internet_users: 50.30000<br />education_index: 51.33333<br />China","internet_users: 51.20542<br />education_index: 66.00000<br />Panama","internet_users: 51.91910<br />education_index: 67.33333<br />South Africa","internet_users: 52.50000<br />education_index: 58.00000<br />Grenada","internet_users: 52.60000<br />education_index: 60.00000<br />Bosnia and Herzegovina","internet_users: 53.74498<br />education_index: 52.00000<br />Turkey","internet_users: 54.21577<br />education_index: 52.00000<br />Dominican Republic","internet_users: 54.22000<br />education_index: 68.66667<br />Jordan","internet_users: 54.25960<br />education_index: 63.33333<br />Seychelles","internet_users: 54.46200<br />education_index: 42.00000<br />Maldives","internet_users: 55.76316<br />education_index: 72.66667<br />Romania","internet_users: 55.90497<br />education_index: 54.00000<br />Colombia","internet_users: 56.65625<br />education_index: 78.66667<br />Bulgaria","internet_users: 56.70000<br />education_index: 60.00000<br />Palestine","internet_users: 56.90000<br />education_index: 64.66667<br />Albania","internet_users: 57.08000<br />education_index: 33.33333<br />Morocco","internet_users: 57.26330<br />education_index: 59.33333<br />St. Lucia","internet_users: 57.43104<br />education_index: 57.33333<br />Mexico","internet_users: 58.00000<br />education_index: 67.33333<br />Venezuela","internet_users: 58.14173<br />education_index: 68.00000<br />Italy","internet_users: 58.32795<br />education_index: 50.66667<br />Brazil","internet_users: 59.10083<br />education_index: 77.33333<br />Armenia","internet_users: 59.76295<br />education_index: 58.66667<br />Costa Rica","internet_users: 62.23036<br />education_index: 81.33333<br />Belarus","internet_users: 64.57079<br />education_index: 58.00000<br />Uruguay","internet_users: 65.00000<br />education_index: 52.66667<br />Dominica","internet_users: 65.10000<br />education_index: 72.00000<br />Trinidad and Tobago","internet_users: 65.31703<br />education_index: 73.33333<br />Serbia","internet_users: 66.17310<br />education_index: 56.00000<br />St. Kitts and Nevis","internet_users: 66.83496<br />education_index: 70.66667<br />Greece","internet_users: 67.99699<br />education_index: 80.66667<br />Poland","internet_users: 68.04306<br />education_index: 65.33333<br />Argentina","internet_users: 68.11979<br />education_index: 75.33333<br />Montenegro","internet_users: 68.63286<br />education_index: 60.66667<br />Portugal","internet_users: 69.00000<br />education_index: 77.33333<br />Moldova","internet_users: 69.61624<br />education_index: 63.33333<br />Saudi Arabia","internet_users: 69.84504<br />education_index: 74.66667<br />Croatia","internet_users: 70.00000<br />education_index: 61.33333<br />Antigua and Barbuda","internet_users: 70.09924<br />education_index: 80.00000<br />Russia","internet_users: 70.38020<br />education_index: 64.00000<br />North Macedonia","internet_users: 70.82993<br />education_index: 78.00000<br />Kazakhstan","internet_users: 71.06407<br />education_index: 68.00000<br />Malaysia","internet_users: 71.20000<br />education_index: 60.00000<br />Brunei","internet_users: 71.37806<br />education_index: 86.66667<br />Lithuania","internet_users: 71.71574<br />education_index: 79.33333<br />Cyprus","internet_users: 72.04940<br />education_index: 70.00000<br />Barbados","internet_users: 72.83474<br />education_index: 78.66667<br />Hungary","internet_users: 73.09866<br />education_index: 80.00000<br />Slovenia","internet_users: 73.53000<br />education_index: 63.33333<br />Oman","internet_users: 74.00000<br />education_index: 56.66667<br />Lebanon","internet_users: 74.55420<br />education_index: 88.66667<br />USA","internet_users: 75.66884<br />education_index: 84.66667<br />Czech Republic","internet_users: 75.96002<br />education_index: 74.66667<br />Malta","internet_users: 76.62959<br />education_index: 68.66667<br />Chile","internet_users: 77.00000<br />education_index: 71.33333<br />Azerbaijan","internet_users: 77.35209<br />education_index: 86.66667<br />Israel","internet_users: 77.63468<br />education_index: 83.33333<br />Slovak Republic","internet_users: 78.00000<br />education_index: 74.00000<br />Bahamas","internet_users: 78.00604<br />education_index: 76.66667<br />France","internet_users: 78.68963<br />education_index: 64.66667<br />Spain","internet_users: 79.01296<br />education_index: 76.66667<br />Singapore","internet_users: 79.20058<br />education_index: 85.33333<br />Latvia","internet_users: 82.00000<br />education_index: 47.33333<br />Kuwait","internet_users: 83.49479<br />education_index: 82.00000<br />Ireland","internet_users: 83.94014<br />education_index: 80.66667<br />Austria","internet_users: 84.56051<br />education_index: 85.33333<br />Australia","internet_users: 85.05294<br />education_index: 78.00000<br />Belgium","internet_users: 85.20000<br />education_index: 82.66667<br />New Zealand","internet_users: 86.42213<br />education_index: 82.66667<br />Finland","internet_users: 87.47906<br />education_index: 89.33333<br />Switzerland","internet_users: 87.58980<br />education_index: 94.00000<br />Germany","internet_users: 87.90000<br />education_index: 68.00000<br />Andorra","internet_users: 88.40970<br />education_index: 84.66667<br />Estonia","internet_users: 90.00000<br />education_index: 87.33333<br />Canada","internet_users: 90.50000<br />education_index: 70.66667<br />UAE","internet_users: 90.61020<br />education_index: 82.66667<br />Sweden","internet_users: 91.05803<br />education_index: 83.33333<br />Japan","internet_users: 91.72414<br />education_index: 80.66667<br />Netherlands","internet_users: 92.00030<br />education_index: 85.33333<br />UK","internet_users: 92.88483<br />education_index: 65.33333<br />Qatar","internet_users: 93.47830<br />education_index: 62.00000<br />Bahrain","internet_users: 96.33050<br />education_index: 83.33333<br />Denmark","internet_users: 96.37671<br />education_index: 80.00000<br />Luxembourg","internet_users: 96.64120<br />education_index: 82.66667<br />Liechtenstein","internet_users: 96.81033<br />education_index: 83.33333<br />Norway","internet_users: 98.20000<br />education_index: 81.33333<br />Iceland"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(0,0,0,1)","opacity":0.65000000000000002,"size":5.6692913385826778,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,0,0,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"visible":false,"showlegend":false,"xaxis":null,"yaxis":null,"hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":37.260273972602747},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Internet Users vs Education Index in 2015","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-3.7721150000000003,103.05581500000001],"tickmode":"array","ticktext":["0","25","50","75","100"],"tickvals":[0,25,50,75,100],"categoryorder":"array","categoryarray":["0","25","50","75","100"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Internet Users (% of population)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[5.0999965000000005,98.233333500000001],"tickmode":"array","ticktext":["25","50","75"],"tickvals":[25,50,75],"categoryorder":"array","categoryarray":["25","50","75"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Education Index","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"1274223fc9cd":{"x":{},"y":{},"text":{},"type":"scatter"},"12743191eeaf":{"x":{},"y":{},"text":{}}},"cur_data":"1274223fc9cd","visdat":{"1274223fc9cd":["function (y) ","x"],"12743191eeaf":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>The scatterplot shows how education index varies across countries with different levels of internet use. The fitted line summarizes the <em>overall</em> direction of the association; individual points may differ substantially from it. The cross-country correlation in 2015 is 0.82. A correlation describes association, not cause and effect.</p>
+<p>From here we posed the question: How does average Education Index compare between countries with high internet adoption and those with low internet adoption in 2015?</p>
+<p>We compare mean education index between countries with internet use greater than 50% of the population and those with internet use at or below 50%. This is a descriptive comparison, not a statistical test of significance.</p>
+<p>To analyze this, we created a new variable to categorize countries into high and low internet adoption groups. We then calculated the mean education index for each group and visualized the distribution of education index using boxplots.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create internet adoption groups</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>edu_cutoff <span class="ot">&lt;-</span> <span class="fu">median</span>(c_2015<span class="sc">$</span>education_index)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>c_2015 <span class="ot">&lt;-</span> c_2015 <span class="sc">|&gt;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">internet_group =</span> <span class="fu">if_else</span>(</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>      internet_users <span class="sc">&gt;</span> <span class="dv">50</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High (&gt; 50%)"</span>,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low (&lt;= 50%)"</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">education_group =</span> <span class="fu">if_else</span>(</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>      education_index <span class="sc">&gt;=</span> edu_cutoff, <span class="st">"High"</span>, <span class="st">"Low"</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">bivariate_group =</span> <span class="fu">paste0</span>(</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>      internet_group, <span class="st">" internet / "</span>,</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>      education_group, <span class="st">" education"</span></span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Numerical summaries for each group</span></span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>mean_summary <span class="ot">&lt;-</span> c_2015 <span class="sc">|&gt;</span></span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(internet_group) <span class="sc">|&gt;</span></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(education_index),</span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(education_index),</span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">median =</span> <span class="fu">median</span>(education_index),</span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">min =</span> <span class="fu">min</span>(education_index),</span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">max =</span> <span class="fu">max</span>(education_index)</span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>mean_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 7
+  internet_group     n  mean    sd median   min   max
+  &lt;chr&gt;          &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 High (&gt; 50%)      87  70.9  12.2   72   33.3   94  
+2 Low (&lt;= 50%)      96  42.6  17.5   41.3  9.33  84.7</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Boxplot comparing Education Index</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(c_2015, <span class="fu">aes</span>(</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> internet_group,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> education_index,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill =</span> internet_group</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">+</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Education Index by Internet Adoption in 2015"</span>,</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Internet Adoption Group"</span>,</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Education Index"</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="internet_education_final_revisions_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretation:</strong></p>
+<p>The boxplot and numerical summaries allow us to compare the Education Index between countries with high and low internet adoption in 2015. The mean education index is 70.9 in the high-internet group and 42.6 in the low-internet group. The boxplot also helps show within-group variation and overlap. These summaries describe a relationship among the countries represented, but do not establish that internet access improves education. The education-index values are reported on the scale used in the downloaded file; we should confirm that scale against the source documentation before making comparisons with other studies.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>internet_map_data <span class="ot">&lt;-</span> joined_map <span class="sc">|&gt;</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(years <span class="sc">==</span> <span class="st">"2015"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">internet_category =</span> <span class="fu">if_else</span>(</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    internet_users <span class="sc">&gt;</span> <span class="dv">50</span>, <span class="st">"High (&gt; 50%)"</span>, <span class="st">"Low (&lt;= 50%)"</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>internet_map <span class="ot">&lt;-</span> internet_map_data <span class="sc">|&gt;</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> internet_category)) <span class="sc">+</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Countries with High and Low Internet Usage in 2015"</span>,</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Internet Usage"</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>internet_map</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="internet_education_final_revisions_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This map shows which mapped countries fall above or at/below the 50% internet-use threshold. It is a binary classification: countries close to the cutoff may look different even if their actual usage rates are similar. Missing countries are considered separately below.</p>
+<p>To check <strong>whether</strong> any countries are missing from the map, we use <code>anti_join()</code> to compare the countries in the 2015 statistical dataset with those displayed on the map. The following diagnostics also compare coverage and check for missing geometry. A nonempty unmatched list indicates a mapping limitation, not necessarily missing statistical values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anti_join</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  c_2015,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>(internet_map_data),</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"name"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 0 × 1
+# ℹ 1 variable: name &lt;chr&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">statistical_countries =</span> <span class="fu">n_distinct</span>(c_2015<span class="sc">$</span>name),</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">mapped_countries =</span> <span class="fu">n_distinct</span>(internet_map_data<span class="sc">$</span>name)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+  statistical_countries mapped_countries
+                  &lt;int&gt;            &lt;int&gt;
+1                   183              183</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>internet_map_data <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">st_is_empty</span>(geometry) <span class="sc">|</span> <span class="fu">is.na</span>(geometry))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Simple feature collection with 0 features and 7 fields
+Geometry type: MULTIPOLYGON
+Bounding box:  xmin: NA ymin: NA xmax: NA ymax: NA
+Geodetic CRS:  WGS 84
+[1] name              ISO3166.1.Alpha.3 ISO3166.1.Alpha.2 years            
+[5] education_index   internet_users    geometry          internet_category
+&lt;0 rows&gt; (or 0-length row.names)</code></pre>
+</div>
+</div>
+<p>In 2015, 183 countries have paired statistical observations, and 183 are represented in the mapped dataset. Any difference should be kept in mind when reading the geographic patterns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>c_2015 <span class="ot">&lt;-</span> c_2015 <span class="sc">|&gt;</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">internet_group =</span> <span class="fu">if_else</span>(</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>      internet_users <span class="sc">&gt;</span> <span class="dv">50</span>,</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High internet"</span>,</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low internet"</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">education_group =</span> <span class="fu">if_else</span>(</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>      education_index <span class="sc">&gt;=</span> edu_cutoff,</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High education"</span>,</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low education"</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">bivariate_group =</span> <span class="fu">case_when</span>(</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>      internet_group <span class="sc">==</span> <span class="st">"High internet"</span> <span class="sc">&amp;</span> education_group <span class="sc">==</span> <span class="st">"High education"</span> <span class="sc">~</span> <span class="st">"High internet / High education"</span>,</span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>      internet_group <span class="sc">==</span> <span class="st">"High internet"</span> <span class="sc">&amp;</span> education_group <span class="sc">==</span> <span class="st">"Low education"</span>  <span class="sc">~</span> <span class="st">"High internet / Low education"</span>,</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>      internet_group <span class="sc">==</span> <span class="st">"Low internet"</span>  <span class="sc">&amp;</span> education_group <span class="sc">==</span> <span class="st">"High education"</span> <span class="sc">~</span> <span class="st">"Low internet / High education"</span>,</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>      internet_group <span class="sc">==</span> <span class="st">"Low internet"</span>  <span class="sc">&amp;</span> education_group <span class="sc">==</span> <span class="st">"Low education"</span>  <span class="sc">~</span> <span class="st">"Low internet / Low education"</span></span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a>bivariate_map_data <span class="ot">&lt;-</span> <span class="fu">left_join</span>(</span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>  world_map, c_2015 <span class="sc">|&gt;</span></span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(name, internet_users, education_index, bivariate_group),</span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"name"</span></span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-26"><a href="#cb34-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-27"><a href="#cb34-27" aria-hidden="true" tabindex="-1"></a>bivariate_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb34-28"><a href="#cb34-28" aria-hidden="true" tabindex="-1"></a>  bivariate_map_data,</span>
+<span id="cb34-29"><a href="#cb34-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb34-30"><a href="#cb34-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> bivariate_group,</span>
+<span id="cb34-31"><a href="#cb34-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="fu">paste0</span>(</span>
+<span id="cb34-32"><a href="#cb34-32" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Country: "</span>, name,</span>
+<span id="cb34-33"><a href="#cb34-33" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Internet Usage: "</span>, <span class="fu">round</span>(internet_users, <span class="dv">2</span>), <span class="st">"%"</span>,</span>
+<span id="cb34-34"><a href="#cb34-34" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Education Index: "</span>, <span class="fu">round</span>(education_index, <span class="dv">2</span>),</span>
+<span id="cb34-35"><a href="#cb34-35" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Group: "</span>, bivariate_group</span>
+<span id="cb34-36"><a href="#cb34-36" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb34-37"><a href="#cb34-37" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb34-38"><a href="#cb34-38" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb34-39"><a href="#cb34-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>() <span class="sc">+</span></span>
+<span id="cb34-40"><a href="#cb34-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb34-41"><a href="#cb34-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(</span>
+<span id="cb34-42"><a href="#cb34-42" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High internet / High education"</span> <span class="ot">=</span> <span class="st">"#2166ac"</span>,</span>
+<span id="cb34-43"><a href="#cb34-43" aria-hidden="true" tabindex="-1"></a>      <span class="st">"High internet / Low education"</span>  <span class="ot">=</span> <span class="st">"#f4a582"</span>,</span>
+<span id="cb34-44"><a href="#cb34-44" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low internet / High education"</span>  <span class="ot">=</span> <span class="st">"#92c5de"</span>,</span>
+<span id="cb34-45"><a href="#cb34-45" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Low internet / Low education"</span>   <span class="ot">=</span> <span class="st">"#b2182b"</span></span>
+<span id="cb34-46"><a href="#cb34-46" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb34-47"><a href="#cb34-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">na.value =</span> <span class="st">"grey85"</span></span>
+<span id="cb34-48"><a href="#cb34-48" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb34-49"><a href="#cb34-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb34-50"><a href="#cb34-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Internet Usage and Education in 2015"</span>,</span>
+<span id="cb34-51"><a href="#cb34-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Category"</span></span>
+<span id="cb34-52"><a href="#cb34-52" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb34-53"><a href="#cb34-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb34-54"><a href="#cb34-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-55"><a href="#cb34-55" aria-hidden="true" tabindex="-1"></a>bivariate_map</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="internet_education_final_revisions_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The bivariate map combines two measures: the internet-use threshold (above 50% versus at or below 50%) and the 2015 median education index. Four categories allow us to distinguish countries where both indicators are high or low from those with mixed combinations. The mixed groups are especially useful for seeing that the relationship is not identical across all countries. Gray areas indicate locations without matched 2015 data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Countries whose internet and education categories differ in 2015.</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>c_2015 <span class="sc">|&gt;</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>((internet_users <span class="sc">&gt;</span> <span class="dv">50</span> <span class="sc">&amp;</span> education_index <span class="sc">&lt;</span> edu_cutoff) <span class="sc">|</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>         (internet_users <span class="sc">&lt;=</span> <span class="dv">50</span> <span class="sc">&amp;</span> education_index <span class="sc">&gt;=</span> edu_cutoff)) <span class="sc">|&gt;</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, internet_users, education_index) <span class="sc">|&gt;</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(education_index) <span class="sc">|&gt;</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 15 × 3
+   name                internet_users education_index
+   &lt;chr&gt;                        &lt;dbl&gt;           &lt;dbl&gt;
+ 1 Morocco                       57.1            33.3
+ 2 Maldives                      54.5            42  
+ 3 Kuwait                        82              47.3
+ 4 Brazil                        58.3            50.7
+ 5 China                         50.3            51.3
+ 6 Turkey                        53.7            52  
+ 7 Dominican Republic            54.2            52  
+ 8 Dominica                      65              52.7
+ 9 Colombia                      55.9            54  
+10 St. Kitts and Nevis           66.2            56  
+11 Lebanon                       74              56.7
+12 Mexico                        57.4            57.3
+13 Bolivia                       37.5            58  
+14 Peru                          40.9            60.7
+15 Botswana                      38.9            61.3</code></pre>
+</div>
+</div>
+<p>The countries in the mixed categories show that the association between internet usage and education is not uniform. For example, Morocco had 57.1% internet use but an education index of 33.3 in 2015, while Kuwait had 82.0% internet use and an education index of 47.3. Both had internet usage above 50% despite education index values below the 2015 median. In contrast, Bolivia had 37.5% internet use and an education index of 58.0, placing it in the low-internet/high-education category. These cases show why a general positive association does not describe every country, and the measures alone cannot explain the differences.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>yearly_correlation <span class="ot">&lt;-</span> joined <span class="sc">|&gt;</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(years) <span class="sc">|&gt;</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_countries =</span> <span class="fu">n_distinct</span>(name),</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">correlation =</span> <span class="cf">if</span> (<span class="fu">n</span>() <span class="sc">&gt;=</span> <span class="dv">3</span> <span class="sc">&amp;&amp;</span> <span class="fu">sd</span>(internet_users) <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> <span class="fu">sd</span>(education_index) <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cor</span>(internet_users, education_index)</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>      <span class="cn">NA_real_</span></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(yearly_correlation, <span class="fu">aes</span>(</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">as.numeric</span>(years),</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> correlation</span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">+</span></span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb37-20"><a href="#cb37-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Correlation Between Internet Usage and Education Over Time"</span>,</span>
+<span id="cb37-21"><a href="#cb37-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb37-22"><a href="#cb37-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Correlation Coefficient"</span></span>
+<span id="cb37-23"><a href="#cb37-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb37-24"><a href="#cb37-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="internet_education_final_revisions_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(yearly_correlation, <span class="fu">aes</span>(</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">as.numeric</span>(years),</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> n_countries</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">+</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Number of Countries Represented Over Time"</span>,</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Countries"</span></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="internet_education_final_revisions_files/figure-html/unnamed-chunk-15-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The first time-series graph shows how the cross-country correlation changes across available years; the second shows how many countries contribute to each annual calculation. Interpret these plots together: changes in the set of countries with complete data can affect the observed correlation, even when the underlying relationship within individual countries does not change. These are <em>cross-sectional</em> correlations for each year, not evidence that changes in internet usage caused changes in education over time.</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>We investigated whether countries with greater internet use also tend to have higher education index values. After reshaping and joining the two country-level datasets by country and year, we examined 4,058 complete country-year observations across 187 countries during 1990–2017. For 2015, the cross-country correlation was 0.82, indicating a strong positive association. Countries where more than 50% of the population used the internet had a mean education index of 70.9, compared with 42.6 in countries at or below 50% internet use. However, examples such as Morocco, Kuwait, and Bolivia show that individual countries do not always follow the overall pattern. The maps show where these different combinations occur, while yearly correlations provide a descriptive view across the available period.</p>
+<p>These findings suggest that internet use and education levels are closely related across countries, but they do not show that increasing internet use causes education to improve. Missing country-year observations, differences in which countries are represented over time, and the use of a single 50% cutoff limit the comparisons. Future analysis could examine other possible influences, such as income or infrastructure, and test whether the patterns persist when comparing the same countries across years.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

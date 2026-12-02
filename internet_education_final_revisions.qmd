@@ -1,0 +1,425 @@
+---
+title: "Exploring the Relationship Between Internet Usage and Education"
+format: html
+---
+
+Group members: Brooke Higgins, Maika Pham
+
+MATH 3376 | Fall 2026
+
+## Introduction
+In a world of rapid technological advancement, the internet has become an integral part of daily life. While the internet is often viewed as a platform for entertainment and social interaction, it is also a vast hub for knowledge and learning.
+
+Is internet use associated with education levels across countries? We explore this question using country-level internet usage and education index data drawn from Gapminder, comparing countries in 2015 and examining changes in the association from 1990 through 2017. 
+
+This is a descriptive analysis: a relationship between the measures does not show that internet access caused changes in education.
+
+## Packages Required
+```{r}
+library(tidyverse)
+library(sf)
+library(plotly)
+```
+
+The packages used for this project are `tidyverse`, `sf`, and `plotly`. The `tidyverse` package is a collection of R packages for data handling and visualization. The specific packages we utilize in this project are `ggplot2`, `dplyr`, and `tidyr`. The `sf` package is used for handling spatial data, which was vital for the mapping and geographic analysis in this project. The `plotly` package is responsible for creating interactive plots and visualizations.
+
+
+## Data Preparation
+
+### Source
+Our group found the data we decided to analyze on [Gapminder](https://www.gapminder.org/data/). From this site, we downloaded the CSV's entitled:
+
+1. "Individuals using the Internet (% of population)"
+    - Each row of the data represents a country, and the columns represent the years from 1990 to 2025 and their correlating proportion of internet users.
+2. "OWID Education Index"
+    - Each row in this data represents a country and the columns represent Education Index for the country for the years 1870 to 2017.
+
+For world mapping, we also used a GeoJSON file from [DataHub](https://datahub.io/core/geo-countries) entitled:
+
+- "Country Polygons as GeoJSON"
+    - This data is a GeoJSON file that contains the geographic boundaries of countries around the world. It is used for mapping and spatial analysis.
+
+### Importing the Data
+```{r}
+internet <- read.csv('https://raw.githubusercontent.com/brookehiggins/project/main/internet_users.csv', check.names = FALSE)
+edu_index <- read.csv('https://raw.githubusercontent.com/brookehiggins/project/main/owid_education_idx.csv', check.names = FALSE)
+world_map <- st_read("https://r2.datahub.io/clvyjaryy0000la0cxieg4o8o/main/raw/data/countries.geojson", quiet = TRUE)
+```
+
+To import the data, we used base R's `read.csv()` for the country-level CSV files and `sf::st_read()` for the GeoJSON file. We retained the original year column names by setting `check.names = FALSE`. The source tables are wide: each row represents a country and year-specific values are stored in separate columns.
+
+The following table documents the dimensions and missing-value counts of the two source datasets before cleaning. The missing-value count covers the years used in our analysis (1990–2017), not every year in the source.
+
+```{r}
+year_columns <- as.character(1990:2017)
+
+source_summary <- tibble(
+  dataset = c("Internet usage", "Education index"),
+  rows = c(nrow(internet), nrow(edu_index)),
+  columns = c(ncol(internet), ncol(edu_index)),
+  missing_values_1990_2017 = c(
+    sum(is.na(internet[, year_columns])),
+    sum(is.na(edu_index[, year_columns]))
+  )
+)
+source_summary
+```
+
+### Restructuring the Data
+
+The source datasets cover different time spans: education index starts in 1870, whereas internet usage starts in 1990. We restrict the analysis to their common period, 1990–2017. Some early education-year columns may be entirely missing and imported as logical rather than numeric; those years are outside the selected analysis period.
+
+To analyze the data effectively, we need to reshape it from a wide format to a long format. This was done by using the `pivot_longer()` function from the `tidyr` package on both datasets. This transformation allows us to have a single column for years and another for the corresponding values of internet usage and education index after joining the two datasets. We remove observations with missing values in each measure because country-year comparisons require both values. We then use `inner_join()` with explicit country and year keys, retaining only country-year combinations found in both datasets. This limits our conclusions to the countries and years with complete paired observations.
+
+The final dataset contains **four columns**: country name (`name`), year (`years`), internet usage (`internet_users`), and education index (`education_index`). Here is a six-row preview:
+```{r}
+edu_long <- edu_index |>
+  select(name, all_of(year_columns)) |>
+    pivot_longer(
+    cols = all_of(year_columns),
+    names_to = "years",
+    values_to = "education_index") |>
+  filter(!is.na(education_index))
+
+internet_long <- internet |>
+  select(name, all_of(year_columns)) |>
+  pivot_longer(
+    cols = all_of(year_columns),
+    names_to = "years",
+    values_to = "internet_users") |>
+  filter(!is.na(internet_users))
+
+joined <- inner_join(edu_long, internet_long, by = c("name", "years"))
+
+head(joined)
+```
+
+
+### Checking retained country-year observations
+
+The table below reports the number of nonmissing country-year records in each reshaped dataset and the number retained after joining. Because each source is filtered before the join, differences in counts reflect unmatched country-year combinations as well as differences in coverage; the earlier source summary separately shows missing values in the original wide tables.
+
+```{r}
+coverage_summary <- tibble(
+  dataset = c("Education (nonmissing)", "Internet (nonmissing)", "Joined (both measures)"),
+  observations = c(nrow(edu_long), nrow(internet_long), nrow(joined)),
+  countries = c(n_distinct(edu_long$name), n_distinct(internet_long$name), n_distinct(joined$name))
+)
+coverage_summary
+
+# Verify that each country-year combination appears at most once.
+joined |>
+  count(name, years) |>
+  filter(n > 1) |>
+  head(10)
+```
+
+```{r}
+variable_summary <- joined |>
+  select(internet_users, education_index) |>
+  pivot_longer(
+    everything(),
+    names_to = "variable",
+    values_to = "value"
+  ) |>
+  group_by(variable) |>
+  summarize(
+    mean = mean(value),
+    sd = sd(value),
+    median = median(value),
+    min = min(value),
+    max = max(value),
+    .groups = "drop"
+  )
+
+variable_summary
+```
+
+The following counts summarize the number of country-year observations, distinct countries, and years represented in the final dataset:
+
+```{r}
+joined |>
+  summarize(
+    observations = n(),
+    countries = n_distinct(name),
+    years_observed = n_distinct(years)
+  )
+```
+
+### Joining World Map Data
+To join the data with world boundaries, we standardize selected country names in `world_map` so that they match the names used in the statistical data. Name matching is not perfect, so we also check which countries remain unmatched. Countries without matching boundaries cannot appear on the mapped results.
+
+```{r}
+world_map <- world_map |>
+  mutate(name = recode(
+    name,
+    "United States of America" = "USA",
+    "United Arab Emirates" = "UAE",
+    "The Bahamas" = "Bahamas",
+    "Ivory Coast" = "Cote d'Ivoire",
+    "Democratic Republic of the Congo" = "Congo, Dem. Rep.",
+    "Republic of the Congo" = "Congo, Rep.",
+    "Cabo Verde" = "Cape Verde",
+    "Czechia" = "Czech Republic",
+    "United Kingdom" = "UK",
+    "Kyrgyzstan" = "Kyrgyz Republic",
+    "Saint Kitts and Nevis" = "St. Kitts and Nevis",
+    "Laos" = "Lao",
+    "Saint Lucia" = "St. Lucia",
+    "Republic of Serbia" = "Serbia",
+    "São Tomé and Principe" = "Sao Tome and Principe",
+    "Slovakia" = "Slovak Republic",
+    "eSwatini" = "Eswatini",
+    "United Republic of Tanzania" = "Tanzania",
+    "Saint Vincent and the Grenadines" = "St. Vincent and the Grenadines"
+  ))
+
+joined_map <- inner_join(world_map, joined, by = "name")
+```
+
+## Exploratory Data Analysis
+We begin with 2015, a year within the overlapping data period that we use for cross-country comparisons. We filtered the `joined` dataset for the year 2015 and created a scatter plot to visualize the relationship between internet usage and education index.
+
+```{r}
+c_2015 <- joined |>
+  filter(years == "2015") |>
+  arrange(internet_users)
+
+internet_plot <- ggplot(c_2015, aes(x = internet_users, y = education_index, text = name)) +
+  geom_point(alpha = 0.65) +
+  geom_smooth(method = "lm", se = FALSE, color = "blue") +
+  labs(title = "Internet Users vs Education Index in 2015",
+       x = "Internet Users (% of population)",
+       y = "Education Index") +
+  theme_minimal()
+
+internet_plotly <- ggplotly(internet_plot)
+
+internet_plotly
+
+```
+
+The scatterplot shows how education index varies across countries with different levels of internet use. The fitted line summarizes the *overall* direction of the association; individual points may differ substantially from it. The cross-country correlation in 2015 is `r round(cor(c_2015$internet_users, c_2015$education_index), 2)`. A correlation describes association, not cause and effect.
+
+From here we posed the question: How does average Education Index compare between countries with high internet adoption and those with low internet adoption in 2015?
+
+We compare mean education index between countries with internet use greater than 50% of the population and those with internet use at or below 50%. This is a descriptive comparison, not a statistical test of significance.
+
+To analyze this, we created a new variable to categorize countries into high and low internet adoption groups. We then calculated the mean education index for each group and visualized the distribution of education index using boxplots.
+
+```{r}
+# Create internet adoption groups
+edu_cutoff <- median(c_2015$education_index)
+
+c_2015 <- c_2015 |>
+  mutate(
+    internet_group = if_else(
+      internet_users > 50,
+      "High (> 50%)",
+      "Low (<= 50%)"
+    ),
+    education_group = if_else(
+      education_index >= edu_cutoff, "High", "Low"
+    ),
+    bivariate_group = paste0(
+      internet_group, " internet / ",
+      education_group, " education"
+  )
+  )
+# Numerical summaries for each group
+mean_summary <- c_2015 |>
+  group_by(internet_group) |>
+  summarize(
+    n = n(),
+    mean = mean(education_index),
+    sd = sd(education_index),
+    median = median(education_index),
+    min = min(education_index),
+    max = max(education_index)
+  )
+
+mean_summary
+
+# Boxplot comparing Education Index
+ggplot(c_2015, aes(
+  x = internet_group,
+  y = education_index,
+  fill = internet_group
+)) +
+  geom_boxplot() +
+  labs(
+    title = "Education Index by Internet Adoption in 2015",
+    x = "Internet Adoption Group",
+    y = "Education Index"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+**Interpretation:**
+
+The boxplot and numerical summaries allow us to compare the Education Index between countries with high and low internet adoption in 2015. The mean education index is `r round(mean_summary$mean[mean_summary$internet_group == "High (> 50%)"], 2)` in the high-internet group and `r round(mean_summary$mean[mean_summary$internet_group == "Low (<= 50%)"], 2)` in the low-internet group. The boxplot also helps show within-group variation and overlap. These summaries describe a relationship among the countries represented, but do not establish that internet access improves education. The education-index values are reported on the scale used in the downloaded file; we should confirm that scale against the source documentation before making comparisons with other studies.
+
+
+```{r}
+internet_map_data <- joined_map |>
+    filter(years == "2015") |>
+    mutate(internet_category = if_else(
+    internet_users > 50, "High (> 50%)", "Low (<= 50%)"
+  ))
+
+internet_map <- internet_map_data |>
+  ggplot() +
+  geom_sf(aes(fill = internet_category)) +
+  labs(
+    title = "Countries with High and Low Internet Usage in 2015",
+    fill = "Internet Usage"
+  ) +
+  theme_minimal()
+
+internet_map
+
+```
+
+This map shows which mapped countries fall above or at/below the 50% internet-use threshold. It is a binary classification: countries close to the cutoff may look different even if their actual usage rates are similar. Missing countries are considered separately below.
+
+To check **whether** any countries are missing from the map, we use `anti_join()` to compare the countries in the 2015 statistical dataset with those displayed on the map. The following diagnostics also compare coverage and check for missing geometry. A nonempty unmatched list indicates a mapping limitation, not necessarily missing statistical values.
+
+```{r}
+anti_join(
+  c_2015,
+  st_drop_geometry(internet_map_data),
+  by = "name") |>
+  distinct(name)
+
+tibble(
+  statistical_countries = n_distinct(c_2015$name),
+  mapped_countries = n_distinct(internet_map_data$name)
+)
+
+internet_map_data |>
+  filter(st_is_empty(geometry) | is.na(geometry))
+```
+
+In 2015, `r n_distinct(c_2015$name)` countries have paired statistical observations, and `r n_distinct(internet_map_data$name)` are represented in the mapped dataset. 
+
+```{r}
+
+c_2015 <- c_2015 |>
+  mutate(
+    internet_group = if_else(
+      internet_users > 50,
+      "High internet",
+      "Low internet"
+    ),
+    education_group = if_else(
+      education_index >= edu_cutoff,
+      "High education",
+      "Low education"
+    ),
+    bivariate_group = case_when(
+      internet_group == "High internet" & education_group == "High education" ~ "High internet / High education",
+      internet_group == "High internet" & education_group == "Low education"  ~ "High internet / Low education",
+      internet_group == "Low internet"  & education_group == "High education" ~ "Low internet / High education",
+      internet_group == "Low internet"  & education_group == "Low education"  ~ "Low internet / Low education"
+    )
+  )
+
+bivariate_map_data <- left_join(
+  world_map, c_2015 |>
+    select(name, internet_users, education_index, bivariate_group),
+  by = "name"
+)
+
+bivariate_map <- ggplot(
+  bivariate_map_data,
+  aes(
+    fill = bivariate_group,
+    text = paste0(
+      "Country: ", name,
+      "<br>Internet Usage: ", round(internet_users, 2), "%",
+      "<br>Education Index: ", round(education_index, 2),
+      "<br>Group: ", bivariate_group
+    )
+  )
+) +
+  geom_sf() +
+  scale_fill_manual(
+    values = c(
+      "High internet / High education" = "#2166ac",
+      "High internet / Low education"  = "#f4a582",
+      "Low internet / High education"  = "#92c5de",
+      "Low internet / Low education"   = "#b2182b"
+    ),
+    na.value = "grey85"
+  ) +
+  labs(
+    title = "Internet Usage and Education in 2015",
+    fill = "Category"
+  ) +
+  theme_minimal()
+
+bivariate_map
+```
+
+The bivariate map combines two measures: the internet-use threshold (above 50% versus at or below 50%) and the 2015 median education index. Four categories allow us to distinguish countries where both indicators are high or low from those with mixed combinations. The mixed groups are especially useful for seeing that the relationship is not identical across all countries. Gray areas indicate locations without matched 2015 data.
+
+```{r}
+# Countries whose internet and education categories differ in 2015.
+c_2015 |>
+  filter((internet_users > 50 & education_index < edu_cutoff) |
+         (internet_users <= 50 & education_index >= edu_cutoff)) |>
+  select(name, internet_users, education_index) |>
+  arrange(education_index) |>
+  head(15)
+```
+
+The countries in the mixed categories show that the association between internet usage and education is not uniform. For example, Morocco had 57.1% internet use but an education index of 33.3 in 2015, while Kuwait had 82.0% internet use and an education index of 47.3. Both had internet usage above 50% despite education index values below the 2015 median. In contrast, Bolivia had 37.5% internet use and an education index of 58.0, placing it in the low-internet/high-education category. These cases show why a general positive association does not describe every country, and the measures alone cannot explain the differences.
+```{r}
+yearly_correlation <- joined |>
+  group_by(years) |>
+  summarize(
+    n_countries = n_distinct(name),
+    correlation = if (n() >= 3 && sd(internet_users) > 0 && sd(education_index) > 0) {
+      cor(internet_users, education_index)
+    } else {
+      NA_real_
+    },
+    .groups = "drop"
+  )
+
+ggplot(yearly_correlation, aes(
+  x = as.numeric(years),
+  y = correlation
+)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Correlation Between Internet Usage and Education Over Time",
+    x = "Year",
+    y = "Correlation Coefficient"
+  ) +
+  theme_minimal()
+
+ggplot(yearly_correlation, aes(
+  x = as.numeric(years),
+  y = n_countries
+)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Number of Countries Represented Over Time",
+    x = "Year",
+    y = "Number of Countries"
+  ) +
+  theme_minimal()
+```
+
+The first time-series graph shows how the cross-country correlation changes across available years; the second shows how many countries contribute to each annual calculation. Interpret these plots together: changes in the set of countries with complete data can affect the observed correlation, even when the underlying relationship within individual countries does not change. These are *cross-sectional* correlations for each year, not evidence that changes in internet usage caused changes in education over time.
+
+## Summary
+
+We investigated whether countries with greater internet use also tend to have higher education index values. After reshaping and joining the two country-level datasets by country and year, we examined 4,058 complete country-year observations across 187 countries during 1990–2017. For 2015, the cross-country correlation was 0.82, indicating a strong positive association. Countries where more than 50% of the population used the internet had a mean education index of 70.9, compared with 42.6 in countries at or below 50% internet use. However, examples such as Morocco, Kuwait, and Bolivia show that individual countries do not always follow the overall pattern. The maps show where these different combinations occur, while yearly correlations provide a descriptive view across the available period.
+
+These findings suggest that internet use and education levels are closely related across countries, but they do not show that increasing internet use causes education to improve. Missing country-year observations, differences in which countries are represented over time, and the use of a single 50% cutoff limit the comparisons. Future analysis could examine other possible influences, such as income or infrastructure, and test whether the patterns persist when comparing the same countries across years.
+
